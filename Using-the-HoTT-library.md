@@ -14,13 +14,15 @@ If you want to assume the axioms, there are (at least) two good ways to do so, a
 
   1. Use sections to explicitly delimit the places where you assume these axioms.  For instance, if you have some theorems depending on functional extensionality, write
 
-    Section SomeGreatTheorems.
-    Context `{Funext}.
+  ```coq
+  Section SomeGreatTheorems.
+  Context `{Funext}.
+  
+  Theorem theorem1 : Statement1.
+  (* … *)
     
-    Theorem theorem1 : Statement1.
-    […]
-    
-    End SomeGreatTheorems.
+  End SomeGreatTheorems.
+  ```
 
   Then within this section, `Funext` will be available, but when you end the section, any theorems using it will be generalized to the form `theorem1 : Funext -> Statement1`, and in particular will be exported in this form.
 
@@ -30,7 +32,9 @@ If you want to assume the axioms, there are (at least) two good ways to do so, a
 
   2. If you wish to assume the axiom outright, use
 
-    Require Import FunextAxiom.
+  ```coq
+  Require Import FunextAxiom.
+  ```
 
   This will provide a witness `funext_axiom : Funext`, which should normally be found automatically by the type class mechanism.
 
