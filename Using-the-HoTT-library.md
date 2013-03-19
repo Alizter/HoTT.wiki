@@ -8,7 +8,7 @@ The library provides various lemmas and tactics for doing path-algebra.  These a
 
 The HoTT library defines several the statements of additional axioms over Coq’s base theory — functional extensionality, univalence, HIT’s — but does not automatically assume them, so you can safely import the library even if you wish to work in just the bare theory of Coq.
 
-The axioms are implemented using type classes, so (usually) one should never have to refer to witnesses explicitly: the type class mechanism should invoke them automagically when necessary.
+The axioms are implemented using type classes, so (usually) one should never have to refer to witnesses explicitly: the type class mechanism should invoke them automagically when necessary.  Type class instances are usually implicit arguments to functions, so there should be no need to pass them around by hand in any case.  If you should find yourself needing to give a type class instance as an explicit argument, you can write `_` to instruct Coq to find the instance automatically as it usually does.
 
 If you want to assume the axioms, there are (at least) two good ways to do so, and one common pitfall to avoid.
 
@@ -24,11 +24,11 @@ If you want to assume the axioms, there are (at least) two good ways to do so, a
   End SomeGreatTheorems.
   ```
 
-  Then within this section, `Funext` will be available, but when you end the section, any theorems using it will be generalized to the form `theorem1 : Funext -> Statement1`, and in particular will be exported in this form.
+  Then within this section, `Funext` will be available, but when you end the section, any theorems using it will be generalized to the form `theorem1 : Funext -> Statement1`, and in particular will be exported in this form.  The axiom witness will be an implicit argument, so for the most part you will not need to refer to it; it should get automatically filled in as long as `theorem1` is only used in another context where the same axiom is available.
 
   This is the approach taken in the library.
 
-  (If you experience problems with type classes, it may be helpful to name your witness by writing e.g. `Context '{funext_axiom : Funext}`.)
+  One thing to be aware of, if you take this route, is that Coq automatically chooses a name for the witness of axioms assumed "namelessly" in this way.  Its names usually start with `H` and go on to `H0`, etc.  This may cause naming conflicts if you're in the habit of also using `H` for your personal hypotheses (e.g. via `intros H`).  One solution is to never name anything `H` by hand; another is to name the typeclass witness differently, by writing e.g. `Context '{funext_axiom : Funext}`.
 
   2. If you wish to assume the axiom outright, use
 
@@ -36,7 +36,7 @@ If you want to assume the axioms, there are (at least) two good ways to do so, a
   Require Import FunextAxiom.
   ```
 
-  This will provide a witness `funext_axiom : Funext`, which should normally be found automatically by the type class mechanism.
+  This will provide a witness `funext_axiom : Funext`, which should normally be found automatically by the type class mechanism.  There is an analogous file `UnivalenceAxiom`.
 
   3. **What *not* to do.**  Do *not* assume the axiom outright by starting your file with `Axiom my_funext_axiom : Funext`, or `Context '{Funext}`, or anything like this.  The problem is that if two different files do this, and then a third file imports them both, it ends up with two different witnesses for `Funext`, not definitionally equal; and so derived objects that should be equal may fail to be so because they use different witnesses.
 
