@@ -1,6 +1,11 @@
 # Information for contributors
 
-## Workflow: fork/pull, do not push!
+1. [Workflow](#workflow)
+2. [Practical design choices](#practical)
+3. [Style](#style)
+4. 
+
+## <a name="workflow" /> Workflow: Fork & Pull ##
 
 We mainly work by the “Fork & Pull” model, [as described here](https://help.github.com/articles/using-pull-requests).  Briefly: to contribute, create your own fork of the repository, do your main work there, and issue pull requests when work is ready to be brought into the library.
 
@@ -8,7 +13,7 @@ Direct pushes to the library should be restricted to minor edits, in roughly [th
 
 (There are various reasons for preferring the fork/pull workflow.  Firstly, it helps maintain code consistency.  Secondly, it makes it easier for all to keep track of what is being added — it’s easier to survey changes grouped into pull requests than in individual commits.  Thirdly, it means we can make our work in progress as messy and uncertain as we want, while keeping the main library clean and tidy.)
 
-## Practical design choices
+## <a name="practical" /> Practical design choices ##
 
 ### Type Classes
 
@@ -30,7 +35,7 @@ Generally, we avoid making terms opaque (`Qed.` in Coq); almost all definitions 
 
 The organisation of the library is currently not as clear-cut as it should be.  We hope to improve this soon!
 
-## Style
+## <a name="style" /> Style ##
 
 ### Naming conventions
 
@@ -48,10 +53,32 @@ This is by far the most important group of style guidelines: clear and consisten
 
 Please try to keep code well-organised and documented!  We seem to be mostly using something like Coqdoc’s format, but this is not completely consistent yet.  Perhaps it will become more so in future?
 
+### Code formatting, etc.
+
+This is far from completely consistent, but please try to roughly follow the style of existing code.  A few specifics:
+
+- Indentation occurs in units of two spaces.
+
+- For objects constructed by tactics, `Proof.` and `Defined.` should be given as individual lines, and the tactic code should be indented.
+
+- Locating the result type of a definition should be made as easy as possible.  To this end, except in one-liners, put the colon at the beginning of a new line — a little ugly, but much more prominent.
+
+- Similarly, in declarations given by explicit definitions, put the `:=` at the start of a new line.  (Indentation for this varies.)
+
+```coq
+Definition S1_rectnd_beta_loop (P : Type) (b : P) (l : b = b)
+  : ap (S1_rectnd P b l) loop = l.
+Proof.
+  unfold S1_rectnd.
+  refine (cancelL (transport_const loop b) _ _ _).
+  refine ((apD_const (S1_rect (fun _ => P) b _) loop)^ @ _).
+  refine (S1_rect_beta_loop (fun _ => P) _ _).
+Defined.
+```
+
 ### Commit messages.
 
 Please try to keep commit messages clear and informative.  We don’t currently have a specific preferred convention, but the answers [here](http://stackoverflow.com/questions/43598/suggestions-for-a-good-commit-message-format-guideline) and [here](http://stackoverflow.com/questions/3580013/should-i-use-past-or-present-tense-in-git-commit-messages) (not just the top answers!) give excellent, if varied, advice.  That said, this is a minor point.  Good code with bad commit messages is much better than the reverse!
-
 
 Some good examples, showing what kind of change was made (additions, updates, fixes), and what material it was on:
 
