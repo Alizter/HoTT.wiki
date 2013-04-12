@@ -1,0 +1,65 @@
+# Information for contributors
+
+## Workflow: fork/pull, do not push!
+
+We mainly work by the fork/pull model for collaboration, [as described here].  Briefly: to contribute, create your own fork of the repository, do your main work there, and issue pull requests when work is ready to be brought into the library.
+
+Direct pushes to the library should be restricted to minor edits, in roughly [the sense of Wikipedia](http://en.wikipedia.org/wiki/Help:Minor_edit): improvements to documentation, typo corrections, etc.
+
+(There are various reasons for preferring the fork/pull workflow.  Firstly, it helps maintain code quality.  Secondly, it makes it easier for contributors to keep track of what is being added — surveying changes grouped into pull requests is easier than doing so by individual commits.  Thirdly, it means we can make our work in progress as messy and uncertain as we want, while keeping the main library clean and tidy.)
+
+## Practical design choices
+
+### Type Classes
+
+(TODO: document how we’re using them.)
+
+### Defining higher inductive types
+
+Be careful to avoid Anthony’s inconsistency: make sure that the `match` term appears from outside (according to its type) to make non-trivial use of all arguments.
+
+### Assuming axioms
+
+See [here](Using-the-HoTT-library#wiki-axioms).
+### Opacity/transparency
+
+Generally, we avoid making terms opaque (`Qed.` in Coq); almost all definitions are transparent (`Defined.`), to preserve computational content.  Occasionally, terms of hprops are opacified; in principle that can give performance benefits, but it’s not clear how helpful it is in practice.
+
+### Library organisation
+
+The organisation of the library is currently not as clear-cut as it should be.  We hope to improve this soon!
+
+## Style
+
+### Naming conventions
+
+This is by far the most important group of style guidelines: clear and consistently followed naming conventions make a library much, much more usable.  They’re not followed perfectly so far, but please don’t use that as an excuse for flouting them in ongoing work!
+
+- Types generally get uppercase names, e.g. `IsEquiv f`; other objects get lowercase, e.g. `isequiv_transport`.
+
+- Multiple-word names, especially in lowercase, should be separated with underscores.  (Notable exception: names of types beginning with “is”).
+
+- Where applicable, the order of parts in a lemma name should roughly respect their placement in (the syntax tree of) the goal, from outermost to deepest: for instance, `path_equiv` constructs a path in the type `Equiv f g`, while `isequiv_path_equiv` shows that `path_equiv` is an equivalence.  (In particular, a function that is later shown to be an equivalence should always follow the `my_function`, `isequiv_my_function`, `equiv_my_function` pattern.)
+
+- There are extensive conventions for path-algebra lemmas, documentated in [`PathGroupoids.v`](theories/PathGroupoids.v). We are also experimenting with using the same conventions for lemmas on equivalences.
+
+### Code documentation
+
+Please try to keep code well-organised and documented!  We seem to be mostly using something like Coqdoc’s format, but this is not completely consistent yet.  Perhaps it will become more so in future?
+
+### Commit messages.
+
+Please try to keep commit messages clear and informative.  We don’t currently have a specific preferred convention, but the answers [here](http://stackoverflow.com/questions/43598/suggestions-for-a-good-commit-message-format-guideline) and [here](http://stackoverflow.com/questions/3580013/should-i-use-past-or-present-tense-in-git-commit-messages) (not just the top answers!) give excellent, if varied, advice.  That said, this is a minor point.  Good code with bad commit messages is much better than the reverse!
+
+
+Some good examples, showing what kind of change was made (additions, updates, fixes), and what material it was on:
+
+- “adapt to the new version of coqtop by disabling the native compiler”
+- “Resolved universe inconsistency in Freudenthal.”
+- “epis are surjective”
+
+Some bad examples:
+
+- “further progess”  Progress in what files?
+- “Bug in [Equivalences.v].”  Was the bug fixed, or just noticed and flagged in comments, or what?
+- “asdfjkl”
