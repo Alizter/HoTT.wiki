@@ -3,7 +3,6 @@
 1. [Workflow](#workflow)
 2. [Practical design choices](#practical)
 3. [Style](#style)
-4. 
 
 ## <a name="workflow" /> Workflow: Fork & Pull ##
 
