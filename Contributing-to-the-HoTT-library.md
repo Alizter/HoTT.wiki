@@ -2,11 +2,11 @@
 
 ## Workflow: fork/pull, do not push!
 
-We mainly work by the fork/pull model for collaboration, [as described here].  Briefly: to contribute, create your own fork of the repository, do your main work there, and issue pull requests when work is ready to be brought into the library.
+We mainly work by the “Fork & Pull” model, [as described here](https://help.github.com/articles/using-pull-requests).  Briefly: to contribute, create your own fork of the repository, do your main work there, and issue pull requests when work is ready to be brought into the library.
 
 Direct pushes to the library should be restricted to minor edits, in roughly [the sense of Wikipedia](http://en.wikipedia.org/wiki/Help:Minor_edit): improvements to documentation, typo corrections, etc.
 
-(There are various reasons for preferring the fork/pull workflow.  Firstly, it helps maintain code quality.  Secondly, it makes it easier for contributors to keep track of what is being added — surveying changes grouped into pull requests is easier than doing so by individual commits.  Thirdly, it means we can make our work in progress as messy and uncertain as we want, while keeping the main library clean and tidy.)
+(There are various reasons for preferring the fork/pull workflow.  Firstly, it helps maintain code consistency.  Secondly, it makes it easier for all to keep track of what is being added — it’s easier to survey changes grouped into pull requests than in individual commits.  Thirdly, it means we can make our work in progress as messy and uncertain as we want, while keeping the main library clean and tidy.)
 
 ## Practical design choices
 
@@ -21,6 +21,7 @@ Be careful to avoid Anthony’s inconsistency: make sure that the `match` term a
 ### Assuming axioms
 
 See [here](Using-the-HoTT-library#wiki-axioms).
+
 ### Opacity/transparency
 
 Generally, we avoid making terms opaque (`Qed.` in Coq); almost all definitions are transparent (`Defined.`), to preserve computational content.  Occasionally, terms of hprops are opacified; in principle that can give performance benefits, but it’s not clear how helpful it is in practice.
@@ -41,7 +42,7 @@ This is by far the most important group of style guidelines: clear and consisten
 
 - Where applicable, the order of parts in a lemma name should roughly respect their placement in (the syntax tree of) the goal, from outermost to deepest: for instance, `path_equiv` constructs a path in the type `Equiv f g`, while `isequiv_path_equiv` shows that `path_equiv` is an equivalence.  (In particular, a function that is later shown to be an equivalence should always follow the `my_function`, `isequiv_my_function`, `equiv_my_function` pattern.)
 
-- There are extensive conventions for path-algebra lemmas, documentated in [`PathGroupoids.v`](theories/PathGroupoids.v). We are also experimenting with using the same conventions for lemmas on equivalences.
+- There are extensive conventions for path-algebra lemmas, documentated in `theories/PathGroupoids.v`. We are also experimenting with using similar conventions for lemmas on equivalences.
 
 ### Code documentation
 
