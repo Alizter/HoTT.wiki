@@ -31,7 +31,7 @@ If you want to assume the axioms, there are (at least) two good ways to do so, a
 
   This is the approach taken in the library.
 
-  One thing to be aware of, if you take this route, is that Coq automatically chooses a name for the witness of axioms assumed "namelessly" in this way.  Its names usually start with `H` and go on to `H0`, etc.  This may cause naming conflicts if you're in the habit of also using `H` for your personal hypotheses (e.g. via `intros H`).  One solution is to never name anything `H` by hand; another is to name the typeclass witness differently, by writing e.g. `Context '{funext_axiom : Funext}`.  (You should also 
+  One thing to be aware of, if you take this route, is that Coq automatically chooses a name for the witness of axioms assumed "namelessly" in this way.  Its names usually start with `H` and go on to `H0`, etc.  This may cause naming conflicts if you're in the habit of also using `H` for your personal hypotheses (e.g. via `intros H`).  One solution is to never name anything `H` by hand; another is to name the typeclass witness differently, by writing e.g. ``Context `{funext_axiom : Funext}`.  (You should also 
 
   2. If you wish to assume the axiom outright, use
 
@@ -41,7 +41,7 @@ If you want to assume the axioms, there are (at least) two good ways to do so, a
 
   This will provide a witness `funext_axiom : Funext`, which should normally be found automatically by the type class mechanism.  There is an analogous file `UnivalenceAxiom`.
 
-  3. **What *not* to do.**  Do *not* assume the axiom outright by starting your file with `Axiom my_funext_axiom : Funext`, or `Context `{Funext}`, or anything like this.  The problem is that if two different files do this, and then a third file imports them both, it ends up with two different witnesses for `Funext`, not definitionally equal; and so derived objects that should be equal may fail to be so because they use different witnesses.
+  3. **What *not* to do.**  Do *not* assume the axiom outright by starting your file with `Axiom my_funext_axiom : Funext`, or ``Context `{Funext}``, or anything like this.  The problem is that if two different files do this, and then a third file imports them both, it ends up with two different witnesses for `Funext`, not definitionally equal; and so derived objects that should be equal may fail to be so because they use different witnesses.
 
 ### Universe-polymorphic axioms.
 
