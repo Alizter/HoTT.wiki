@@ -31,7 +31,7 @@ If you want to assume the axioms, there are (at least) two good ways to do so, a
 
   This is the approach taken in the library.
 
-  One thing to be aware of, if you take this route, is that Coq automatically chooses a name for the witness of axioms assumed "namelessly" in this way.  Its names usually start with `H` and go on to `H0`, etc.  This may cause naming conflicts if you're in the habit of also using `H` for your personal hypotheses (e.g. via `intros H`).  One solution is to never name anything `H` by hand; another is to name the typeclass witness differently, by writing e.g. ``Context `{funext_axiom : Funext}`.  (You should also 
+  One thing to be aware of, if you take this route, is that Coq automatically chooses a name for the witness of axioms assumed "namelessly" in this way.  Its names usually start with `H` and go on to `H0`, etc.  This may cause naming conflicts if you're in the habit of also using `H` for your personal hypotheses (e.g. via `intros H`).  One solution is to never name anything `H` by hand; another is to name the typeclass witness differently, by writing e.g. ``Context `{funext_axiom : Funext}``.  (You should also 
 
   2. If you wish to assume the axiom outright, use
 
