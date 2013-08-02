@@ -16,7 +16,12 @@ Direct pushes to the library should be restricted to minor edits, in roughly [th
 
 ### Type Classes
 
-(TODO: document how we’re using them.)
+We currently use type classes for `IsEquiv` and `IsTrunc`, primarily.  Although not perfect, typeclass resolution should be able to much of the trivial inference automatically.   As of https://github.com/HoTT/HoTT/pull/162, assuming it gets merged, the conventions for `IsTrunc` will be:
+* we prefer to do inference with `IsTrunc n A` rather than `IsTrunc n (a = b)`
+* we prefer to expand `IsTrunc n (forall a, P a)` into `forall a, IsTrunc n (P a)`, and similarly for other data types (e.g., `IsTrunc n (A * B)` gets transformed to `IsTrunc n A` and `IsTrunc n B`, as a goal)
+* due to the desire to use `IsTrunc` rather than `Contr`, we have `Contr` as a notation for `IsTrunc minus_two`, which bottoms out at `Contr_internal`, which is its own typeclass.  Due to a [bug in coq](https://coq.inria.fr/bugs/show_bug.cgi?id=3100), we need to iota-expand some explicit instances of `Contr`, such as `Instance foo : Contr bar := let x := {| center := ... |} in x.` rather than `Instance foo : Contr bar := { center := ... }.`.
+
+(TODO: document more about how we’re using them.)
 
 ### Defining higher inductive types
 
