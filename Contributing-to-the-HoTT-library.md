@@ -105,9 +105,9 @@ $ git status
 # make sure that there are no .v files mentioned;
 # make will try to compile all present .v files,
 # and the timing scripts will pick them up
-$ ./etc/timing/make-pretty-timmed-diff.sh
+$ ./etc/timing/make-pretty-timed-diff.sh
 $ make
-# ensure that make succeeds; make-pretty-timmed-diff.sh will succeed even if some files fail to build 
+# ensure that make succeeds; make-pretty-timed-diff.sh will succeed even if some files fail to build 
 $ git commit -at ./time-of-build-both.log # pops open an editor
 # add lines at the beginning of the commit message,
 # leaving at least one blank line before the performance table
