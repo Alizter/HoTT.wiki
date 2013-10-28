@@ -95,3 +95,20 @@ Some bad examples:
 - “further progess”  Progress in what files?
 - “Bug in [Equivalences.v].”  Was the bug fixed, or just noticed and flagged in comments, or what?
 - “asdfjkl”
+
+Additionally, there are scripts in `etc/timing` to track (compile-time) performance changes in the library.  If you are interested in including performance information in your commit message (recommended, but certainly not required!), you can use the following work-flow from the root of the repository after you have made your edits:
+
+```bash
+$ git status
+$ git add <all files mentioned above which you care to have in the repo>
+$ git status
+# make sure that there are no .v files mentioned;
+# make will try to compile all present .v files,
+# and the timing scripts will pick them up
+$ ./etc/timing/make-pretty-timmed-diff.sh
+$ make
+# ensure that make succeeds; make-pretty-timmed-diff.sh will succeed even if some files fail to build 
+$ git commit -at ./time-of-build-both.log # pops open an editor
+# add lines at the beginning of the commit message,
+# leaving at least one blank line before the performance table
+```
