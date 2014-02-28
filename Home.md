@@ -19,3 +19,5 @@ Hyperlinked dependency graph of the core library, created using [[GraphViz|http:
 Hyperlinked dependency graph of the entire library (click to enlarge):
 
 [![HoTT Library Dependency Graph](http://hott.github.io/HoTT/dependencies/HoTT.svg)](http://hott.github.io/HoTT/dependencies/HoTT.svg)
+
+[Dependency graphs of theorems in files](http://hott.github.io/HoTT/file-dep-graphs/), created by the [dpdgraph](https://anne.pacalet.fr/dev/dpdgraph/) tool of Anne Pacalet and Yves Bertot.
