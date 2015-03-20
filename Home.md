@@ -24,4 +24,4 @@ Hyperlinked dependency graph of the entire library (click to enlarge):
 
 [Dependency graphs of theorems in files](http://hott.github.io/HoTT/file-dep-graphs/), created by the [dpdgraph](https://anne.pacalet.fr/dev/dpdgraph/) tool of Anne Pacalet and Yves Bertot.
 
-HoTT in the Coq [bench](https://coq-bench.github.io/tree/Linux-x86_64-4.02.1-1.2.0/unstable/8.4.5/hott/0.9.0/) marking tool.
+HoTT in the Coq [bench](https://coq-bench.github.io/clean/Linux-x86_64-4.02.1-1.2.0/unstable/hott/hott/0.9.0.html) marking tool.
