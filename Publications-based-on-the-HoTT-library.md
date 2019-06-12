@@ -5,8 +5,7 @@ Andrej Bauer, Jason Gross, Peter LeFanu Lumsdaine, Mike Shulman, Matthieu Sozeau
 Publications related to parts of the library:
 * _Formalising real numbers in homotopy type theory_, 
 Gaëtan Gilbert [PDF](https://dl.acm.org/citation.cfm?doid=3018610.3018614) [CPP17](http://cpp2017.mpi-sws.org/) 2017: 112-124
-* _Experience Implementing a Performant Category-Theory Library in Coq_, Jason Gross, Adam Chlipala, David I. Spivak
-HoTT library [PDF](https://arxiv.org/abs/1401.7694) ITP 2014
+* _Experience Implementing a Performant Category-Theory Library in Coq_, Jason Gross, Adam Chlipala, David I. Spivak [PDF](https://arxiv.org/abs/1401.7694) ITP 2014
 * _Modalities in homotopy type theory_, Egbert Rijke, Michael Shulman, Bas Spitters [PDF](https://arxiv.org/abs/1706.07526) LMCS
 
 Building on top of the library (sources elsewhere):
