@@ -1,3 +1,5 @@
+This is a note for maintainers of this repo.
+
 To update the library to a new version of coq we need to:
 1. Update the `coq-HoTT` submodule to the latest released version of Coq
 2. Update the `etc/coq-dpdgraph` submodule to latest version
