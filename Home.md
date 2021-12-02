@@ -22,11 +22,11 @@ A [[table of contents for the HoTT library|https://hott.github.io/HoTT/timing-ht
 
 Hyperlinked dependency graph of the core library, created using [[GraphViz|https://www.graphviz.org/]], borrowing a [[script|https://github.com/HoTT/HoTT/blob/master/etc/DepsToDot.hs]] from [[MathClasses|https://math-classes.github.io/]] (click to enlarge):
 
-[![HoTT Core Library Dependency Graph](https://hott.github.io/HoTT/dep-graphs/HoTTCore.svg)](https://hott.github.io/HoTT/dependencies/HoTTCore.svg)
+[![HoTT Core Library Dependency Graph](https://hott.github.io/HoTT/dep-graphs/HoTTCore.svg)](https://hott.github.io/HoTT/dep-graphs/HoTTCore.svg)
 
 Hyperlinked dependency graph of the entire library (click to enlarge):
 
-[![HoTT Library Dependency Graph](https://hott.github.io/HoTT/dep-graphs/HoTT.svg)](https://hott.github.io/HoTT/dependencies/HoTT.svg)
+[![HoTT Library Dependency Graph](https://hott.github.io/HoTT/dep-graphs/HoTT.svg)](https://hott.github.io/HoTT/dep-graphs/HoTT.svg)
 
 [Dependency graphs of theorems in files](https://hott.github.io/HoTT/file-dep-graphs/), created by the [dpdgraph](https://github.com/karmaki/coq-dpdgraph/) tool of Anne Pacalet and Yves Bertot.
 
