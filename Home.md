@@ -28,6 +28,6 @@ Hyperlinked dependency graph of the entire library (click to enlarge):
 
 [![HoTT Library Dependency Graph](https://hott.github.io/HoTT/dep-graphs/HoTT.svg)](https://hott.github.io/HoTT/dep-graphs/HoTT.svg)
 
-[Dependency graphs of theorems in files](https://hott.github.io/HoTT/file-dep-graphs/), created by the [dpdgraph](https://github.com/karmaki/coq-dpdgraph/) tool of Anne Pacalet and Yves Bertot.
+[Dependency graphs of theorems in files](https://hott.github.io/HoTT/dep-graphs/), created by the [dpdgraph](https://github.com/karmaki/coq-dpdgraph/) tool of Anne Pacalet and Yves Bertot.
 
 HoTT in the Coq [bench](https://coq-bench.github.io/clean/Linux-x86_64-4.02.1-1.2.0/unstable/hott/hott/0.9.0.html) marking tool.
