@@ -59,7 +59,7 @@ Yves Bertot. This allows us to create the following images using
 [script](https://github.com/HoTT/HoTT/blob/master/etc/DepsToDot.hs) from
 [MathClasses](https://math-classes.github.io/).
 
-[Dependency graphs of theorems in files](https://hott.github.io/HoTT/dep-graphs/), created by the [dpdgraph](https://github.com/karmaki/coq-dpdgraph/) tool of Anne Pacalet and Yves Bertot.
+[Dependency graphs of theorems in files](https://hott.github.io/HoTT/file-dep-graphs/), created by the [dpdgraph](https://github.com/karmaki/coq-dpdgraph/) tool of Anne Pacalet and Yves Bertot.
 
 ### Hyperlinked dependency graph of the core library (click to enlarge):
 [![HoTT Core Library Dependency Graph](https://hott.github.io/HoTT/dep-graphs/HoTTCore.svg)](https://hott.github.io/HoTT/dep-graphs/HoTTCore.svg)
